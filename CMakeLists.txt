@@ -329,6 +329,11 @@ try_run(FFS_FLOAT_FORMAT_TEST COMPILE_RESULT
         # source file
 	${CMAKE_CURRENT_SOURCE_DIR}/cmake/float_format_test.c
 	RUN_OUTPUT_VARIABLE FFS_FLOAT_FORMAT)
+string(STRIP "${FFS_FLOAT_FORMAT}" FFS_FLOAT_FORMAT)
+if(NOT COMPILE_RESULT OR NOT FFS_FLOAT_FORMAT_TEST EQUAL 0 OR
+   NOT FFS_FLOAT_FORMAT MATCHES "^Format_IEEE_754_(little|big|mixed)endian$")
+  message(FATAL_ERROR "Float format probe failed (exit \"${FFS_FLOAT_FORMAT_TEST}\", output \"${FFS_FLOAT_FORMAT}\")")
+endif()
 message(STATUS "Float format is ${FFS_FLOAT_FORMAT}")
 
 if(NOT DEFINED FORMAT_SERVER_HOST)
